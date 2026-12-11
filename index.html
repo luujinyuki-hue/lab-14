@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <title>JS Даалгавар</title>
+  <style>
+    /* 1-р даалгавар: 4 талд харуулах загвар */
+    .box-4 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      text-align: center;
+      width: 300px;
+      margin: 20px 0;
+      gap: 10px;
+    }
+    .center-box {
+      border: 2px solid black;
+      padding: 20px;
+    }
+
+    /* 2-р даалгавар: Өөрийн мэдээлэлтэй div */
+    #myDiv {
+      width: 250px;
+      height: 150px;
+      border: 2px solid black;
+      padding: 15px;
+      margin-top: 10px;
+      transition: 0.2s; /* Хэмжээ өөрчлөгдөхөд зөөлөн харагдуулна */
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 3-р даалгавар: Хуудас ачааллах үеийн текст -->
+  <p id="loadText"></p>
+  <hr>
+
+  <!-- 1-р даалгавар: Input болон 4 талд хэвлэх хэсэг -->
+  <h3>1-р даалгавар</h3>
+  <input type="text" id="myInput" placeholder="Утга бичнэ үү...">
+  <button onclick="addText()">Нэмэх</button>
+
+  <div class="box-4">
+    <div></div> <div id="top"></div>    <div></div>
+    <div id="left"></div> <div class="center-box">Элемент</div> <div id="right"></div>
+    <div></div> <div id="bottom"></div> <div></div>
+  </div>
+  <hr>
+
+  <!-- 2 ба 4-р даалгавар: Мэдээлэлтэй Div болон томруулах/жижигрүүлэх товч -->
+  <h3>2 ба 4-р даалгавар</h3>
+  <button onclick="resizeDiv(-30)">1 (Жижигрүүлэх)</button>
+  <button onclick="resizeDiv(30)">2 (Томруулах)</button>
+
+  <div id="myDiv">
+    <p>Нэр: Бат</p>
+    <p>Мэргэжил: Программист</p>
+    <p>Хот: Улаанбаатар</p>
+  </div>
+
+  <script>
+    // 3. Хуудас ачааллах болгонд текст хэвлэх
+    window.onload = function() {
+      document.getElementById("loadText").innerText = "Хуудас ачааллаж байна";
+    };
+
+    // 1. Input утгыг элементийн 4 талд нэмж хэвлэх
+    function addText() {
+      let input = document.getElementById("myInput");
+      let val = input.value;
+      if (val === "") return;
+
+      // Өмнөх утга дээр нэмэгдэж харагдахаар (+=) бичсэн
+      document.getElementById("top").innerText += " " + val;
+      document.getElementById("bottom").innerText += " " + val;
+      document.getElementById("left").innerText += " " + val;
+      document.getElementById("right").innerText += " " + val;
+
+      input.value = ""; // Бичсэний дараа input-ийг цэвэрлэх
+    }
+
+    // Гараас Enter товч дарах үед ажиллуулах
+    document.getElementById("myInput").addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        addText();
+      }
+    });
+
+    // 2. Гараас b, g, r үсэг дарахад өнгө өөрчлөх
+    document.addEventListener("keydown", function(event) {
+      // Input дотор текст бичиж байхад өнгө солигдохоос сэргийлнэ
+      if (document.activeElement.id === "myInput") return;
+
+      let div = document.getElementById("myDiv");
+      let key = event.key.toLowerCase();
+
+      if (key === "b") {
+        div.style.backgroundColor = "white";
+        div.style.color = "blue";
+      } else if (key === "g") {
+        div.style.backgroundColor = "white";
+        div.style.color = "green";
+      } else if (key === "r") {
+        div.style.backgroundColor = "red";
+        div.style.color = "white";
+      }
+    });
+
+    // 4. Товч 1 болон 2 дарахад div-ийн хэмжээг өөрчлөх
+    function resizeDiv(change) {
+      let div = document.getElementById("myDiv");
+      div.style.width = (div.offsetWidth + change) + "px";
+      div.style.height = (div.offsetHeight + change) + "px";
+    }
+  </script>
+
+</body>
+</html>
+
